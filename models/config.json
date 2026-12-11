@@ -1,0 +1,38 @@
+{
+  "split_timestamp": "2013-12-10T00:00:00",
+  "iforest": {
+    "iforest_threshold": 0.6643103992019834,
+    "iforest_threshold_method": "percentile_99.5_train",
+    "feature_cols": [
+      "roll_mean_1h",
+      "roll_std_1h",
+      "roll_mean_6h",
+      "roll_std_6h",
+      "diff_1",
+      "diff_12",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "seq_len": 24,
+    "persistence_points": 3,
+    "lead_time_anchor": "max_value_in_window"
+  },
+  "lstm": {
+    "lstm_threshold": 0.7274042756607613,
+    "lstm_threshold_method": "mean_plus_3std_train_mae",
+    "feature_cols": [
+      "roll_mean_1h",
+      "roll_std_1h",
+      "roll_mean_6h",
+      "roll_std_6h",
+      "diff_1",
+      "diff_12",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "seq_len": 24,
+    "n_features": 8,
+    "persistence_points": 3,
+    "lead_time_anchor": "max_value_in_window"
+  }
+}

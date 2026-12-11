@@ -1,0 +1,53 @@
+# ThermoGuard — file yang tidak perlu (dan tidak boleh) masuk GitHub
+# Prinsip: repo berisi kode, notebook, config kecil, dan dataset mentah.
+# Semua turunan yang bisa dibuat ulang dari notebook + requirements
+# tidak disimpan di git.
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# --- Environment & editor ---
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Sistem operasi ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Hasil olahan yang bisa dibuat ulang ---
+# Skor LSTM hasil diagnosis (488K, dibuat ulang dari model tersimpan),
+# jangan masuk repo. CSV kecil hasil diagnosis tetap boleh masuk bila perlu.
+data/processed/*.pkl
+data/processed/*.parquet
+data/processed/*.feather
+
+# --- Artefak model: keputusan sadar di bawah ---
+# Default di sini: JANGAN abaikan models/. Alasannya dashboard harus bisa
+# jalan langsung dari clone tanpa melatih ulang, dan ukurannya kecil
+# (iforest.pkl 1.4M, lstm_ae.keras 253K, scaler.pkl 1.2K).
+# Jika repo akan dipublikasikan lebar dan ukuran menjadi masalah,
+# hapus blok komentar ini dan aktifkan dua baris berikut:
+# models/*.pkl
+# models/*.keras
+
+# --- Log & file sementara ---
+*.log
+*.tmp
+tmp/
+temp/
