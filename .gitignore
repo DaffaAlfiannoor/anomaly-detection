@@ -51,3 +51,6 @@ data/processed/*.feather
 *.tmp
 tmp/
 temp/
+
+# Claude
+.claude
